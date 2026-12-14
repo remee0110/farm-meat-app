@@ -1,0 +1,295 @@
+/* Sunny Creek Farm — Demo. System fonts only, no external assets. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #2b2118;
+  background: #faf6ef;
+}
+
+.site-header {
+  background: #3f6212;
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.92;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  border-bottom: 2px solid #d6c9a8;
+  padding-bottom: 0.35rem;
+}
+
+/* How it works */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  counter-reset: step;
+}
+
+.steps li {
+  background: #fff;
+  border: 1px solid #e3d9c2;
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.steps li strong::before {
+  counter-increment: step;
+  content: counter(step) ". ";
+  color: #3f6212;
+}
+
+/* Product list */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #e3d9c2;
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.product-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.product-card .price {
+  font-weight: 700;
+}
+
+.product-card .weight {
+  color: #5c5344;
+  font-size: 0.95rem;
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.badge.in-stock {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.low {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.badge.sold-out {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.product-card.sold-out {
+  opacity: 0.55;
+  background: #f3f4f6;
+}
+
+.product-card.sold-out h3 {
+  text-decoration: line-through;
+}
+
+.add-btn {
+  margin-top: auto;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: #3f6212;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: #36520e;
+}
+
+.add-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Request list */
+.request-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.request-list li {
+  background: #fff;
+  border: 1px solid #e3d9c2;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.request-list .item-name {
+  font-weight: 600;
+}
+
+.request-list .item-line {
+  color: #5c5344;
+  font-size: 0.92rem;
+}
+
+.qty-controls {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-controls button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #c9bfa5;
+  border-radius: 6px;
+  background: #faf6ef;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.request-total {
+  font-size: 1.05rem;
+}
+
+.muted {
+  color: #6b6252;
+}
+
+/* Pickup form */
+#pickup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 480px;
+}
+
+#pickup-form label {
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+#pickup-form input,
+#pickup-form select,
+#pickup-form textarea {
+  padding: 0.55rem;
+  border: 1px solid #c9bfa5;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+.submit-btn {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #3f6212;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #36520e;
+}
+
+.confirmation {
+  margin-top: 1rem;
+  background: #dcfce7;
+  border: 1px solid #86c79a;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  max-width: 640px;
+}
+
+.confirmation h3 {
+  margin: 0 0 0.4rem;
+}
+
+.confirmation ul {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}
+
+.confirmation p {
+  margin: 0.3rem 0;
+}
+
+.site-footer {
+  text-align: center;
+  color: #6b6252;
+  font-size: 0.9rem;
+  padding: 1rem;
+  border-top: 1px solid #e3d9c2;
+}
+
+/* Narrow screens: single column everywhere */
+@media (max-width: 600px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
+}

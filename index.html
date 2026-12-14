@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Creek Farm — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Sunny Creek Farm — Demo</h1>
+    <p class="tagline">Buy meat directly from local farmers — no middleman, no mystery.</p>
+  </header>
+
+  <main>
+    <section class="how-it-works" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="steps">
+        <li>
+          <strong>Browse</strong>
+          <span>Look through this week's available cuts and prices.</span>
+        </li>
+        <li>
+          <strong>Request</strong>
+          <span>Add what you want to your request list and send a pickup request.</span>
+        </li>
+        <li>
+          <strong>Pick up</strong>
+          <span>Come by the farm on your pickup day, pay there, and take it home.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Available cuts</h2>
+      <div id="product-list" class="product-grid"></div>
+    </section>
+
+    <section class="request" aria-labelledby="request-heading">
+      <h2 id="request-heading">Your request list</h2>
+      <p id="request-empty" class="muted">Nothing added yet — tap “Add to request” on any in-stock cut.</p>
+      <ul id="request-list" class="request-list"></ul>
+      <p id="request-total" class="request-total" hidden>
+        Estimated total: <strong id="request-total-value">$0.00</strong>
+        <span class="muted">(estimate based on typical weights — final total depends on actual cut weights)</span>
+      </p>
+    </section>
+
+    <section class="pickup" aria-labelledby="pickup-heading">
+      <h2 id="pickup-heading">Pickup request</h2>
+      <form id="pickup-form" novalidate>
+        <label for="buyer-name">Your name</label>
+        <input id="buyer-name" name="name" type="text" autocomplete="name" required>
+
+        <label for="buyer-phone">Phone number</label>
+        <input id="buyer-phone" name="phone" type="tel" autocomplete="tel" required>
+
+        <label for="pickup-day">Preferred pickup day</label>
+        <select id="pickup-day" name="pickupDay" required>
+          <option value="">Choose a day…</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+          <option>Sunday</option>
+        </select>
+
+        <label for="buyer-notes">Notes (optional)</label>
+        <textarea id="buyer-notes" name="notes" rows="3" placeholder="Anything the farmer should know?"></textarea>
+
+        <button type="submit" class="submit-btn">Send pickup request</button>
+      </form>
+
+      <div id="confirmation" class="confirmation" role="status" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sunny Creek Farm — Demo. This is a demonstration page with sample products and prices; no real orders are placed.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
