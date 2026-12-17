@@ -8,12 +8,12 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  color: #2b2118;
-  background: #faf6ef;
+  color: #21301f;
+  background: #f3f9f1;
 }
 
 .site-header {
-  background: #3f6212;
+  background: #006f46;
   color: #fff;
   padding: 1.5rem 1rem;
   text-align: center;
@@ -42,7 +42,7 @@ section {
 
 h2 {
   font-size: 1.3rem;
-  border-bottom: 2px solid #d6c9a8;
+  border-bottom: 2px solid #ffc72c;
   padding-bottom: 0.35rem;
 }
 
@@ -59,7 +59,7 @@ h2 {
 
 .steps li {
   background: #fff;
-  border: 1px solid #e3d9c2;
+  border: 1px solid #d7e8cf;
   border-radius: 8px;
   padding: 0.75rem;
   display: flex;
@@ -70,7 +70,7 @@ h2 {
 .steps li strong::before {
   counter-increment: step;
   content: counter(step) ". ";
-  color: #3f6212;
+  color: #108910;
 }
 
 /* Product list */
@@ -82,7 +82,7 @@ h2 {
 
 .product-card {
   background: #fff;
-  border: 1px solid #e3d9c2;
+  border: 1px solid #d7e8cf;
   border-radius: 8px;
   padding: 0.85rem;
   display: flex;
@@ -100,7 +100,7 @@ h2 {
 }
 
 .product-card .weight {
-  color: #5c5344;
+  color: #4c5a48;
   font-size: 0.95rem;
 }
 
@@ -141,7 +141,7 @@ h2 {
   padding: 0.55rem 0.75rem;
   border: none;
   border-radius: 6px;
-  background: #3f6212;
+  background: #108910;
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -149,7 +149,7 @@ h2 {
 }
 
 .add-btn:hover:not(:disabled) {
-  background: #36520e;
+  background: #0b6e0b;
 }
 
 .add-btn:disabled {
@@ -166,7 +166,7 @@ h2 {
 
 .request-list li {
   background: #fff;
-  border: 1px solid #e3d9c2;
+  border: 1px solid #d7e8cf;
   border-radius: 8px;
   padding: 0.6rem 0.75rem;
   margin-bottom: 0.5rem;
@@ -181,7 +181,7 @@ h2 {
 }
 
 .request-list .item-line {
-  color: #5c5344;
+  color: #4c5a48;
   font-size: 0.92rem;
 }
 
@@ -195,9 +195,9 @@ h2 {
 .qty-controls button {
   width: 2rem;
   height: 2rem;
-  border: 1px solid #c9bfa5;
+  border: 1px solid #bcd6ae;
   border-radius: 6px;
-  background: #faf6ef;
+  background: #f3f9f1;
   font-size: 1rem;
   cursor: pointer;
 }
@@ -207,7 +207,7 @@ h2 {
 }
 
 .muted {
-  color: #6b6252;
+  color: #5f7059;
 }
 
 /* Pickup form */
@@ -227,7 +227,7 @@ h2 {
 #pickup-form select,
 #pickup-form textarea {
   padding: 0.55rem;
-  border: 1px solid #c9bfa5;
+  border: 1px solid #bcd6ae;
   border-radius: 6px;
   font: inherit;
   background: #fff;
@@ -238,7 +238,7 @@ h2 {
   padding: 0.7rem 1rem;
   border: none;
   border-radius: 6px;
-  background: #3f6212;
+  background: #108910;
   color: #fff;
   font-size: 1rem;
   font-weight: 700;
@@ -246,7 +246,7 @@ h2 {
 }
 
 .submit-btn:hover {
-  background: #36520e;
+  background: #0b6e0b;
 }
 
 .confirmation {
@@ -273,14 +273,148 @@ h2 {
 
 .site-footer {
   text-align: center;
-  color: #6b6252;
+  color: #5f7059;
   font-size: 0.9rem;
   padding: 1rem;
-  border-top: 1px solid #e3d9c2;
+  border-top: 1px solid #d7e8cf;
+}
+
+/* Farm story band */
+.farm-story {
+  display: flex;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #d7e8cf;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.farm-photo {
+  flex: 0 0 220px;
+  min-height: 160px;
+  background: #e8f3e2;
+  border: 2px dashed #86c79a;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  gap: 0.35rem;
+  color: #006f46;
+}
+
+.farm-photo-label {
+  font-weight: 700;
+}
+
+.farm-photo-hint {
+  font-size: 0.85rem;
+  color: #4c5a48;
+}
+
+.farm-story-text h2 {
+  margin-top: 0;
+}
+
+.farm-practices {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: #4c5a48;
+}
+
+/* Pickup info block */
+.pickup-info {
+  background: #006f46;
+  color: #fff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.pickup-info h2 {
+  color: #fff;
+}
+
+.pickup-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pickup-info .muted {
+  color: #dcefe2;
+}
+
+.sample-tag {
+  background: #ffc72c;
+  color: #21301f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Product photo slot, freshness, by-weight and pickup lines */
+.product-photo {
+  height: 110px;
+  background: #e8f3e2;
+  border: 1px dashed #86c79a;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  color: #006f46;
+}
+
+.product-photo .initials {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.product-photo .photo-label {
+  font-size: 0.78rem;
+  color: #4c5a48;
+}
+
+.product-card.sold-out .product-photo {
+  filter: grayscale(1);
+}
+
+.product-card .freshness {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #166534;
+}
+
+.product-card .by-weight-note {
+  font-size: 0.85rem;
+  color: #4c5a48;
+}
+
+.product-card .pickup-line {
+  font-size: 0.85rem;
+  color: #5f7059;
 }
 
 /* Narrow screens: single column everywhere */
 @media (max-width: 600px) {
+  .farm-story {
+    flex-direction: column;
+  }
+
+  .farm-photo {
+    flex-basis: auto;
+  }
+
   .steps {
     grid-template-columns: 1fr;
   }

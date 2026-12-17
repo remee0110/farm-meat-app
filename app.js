@@ -4,16 +4,16 @@
    for the demo it lives here so the list renders from data, not hard-coded HTML.
    availability: "in" = In Stock, "low" = Low, "out" = Sold Out. */
 const PRODUCTS = [
-  { id: "ribeye",        name: "Ribeye Steak",        pricePerLb: 18.50, typicalWeightLb: 1.0,  availability: "in"  },
-  { id: "ground-beef",   name: "Ground Beef (80/20)", pricePerLb: 7.25,  typicalWeightLb: 1.0,  availability: "in"  },
-  { id: "pork-chops",    name: "Pork Chops",          pricePerLb: 6.75,  typicalWeightLb: 1.5,  availability: "in"  },
-  { id: "whole-chicken", name: "Whole Chicken",       pricePerLb: 4.50,  typicalWeightLb: 4.0,  availability: "in"  },
-  { id: "brisket",       name: "Beef Brisket",        pricePerLb: 9.99,  typicalWeightLb: 5.0,  availability: "low" },
-  { id: "lamb-leg",      name: "Leg of Lamb",         pricePerLb: 12.00, typicalWeightLb: 3.5,  availability: "low" },
-  { id: "bacon",         name: "Smoked Bacon",        pricePerLb: 11.50, typicalWeightLb: 1.0,  availability: "in"  },
-  { id: "sausage-links", name: "Country Sausage Links", pricePerLb: 6.25, typicalWeightLb: 1.0, availability: "in" },
-  { id: "filet",         name: "Filet Mignon",        pricePerLb: 24.00, typicalWeightLb: 0.75, availability: "out" },
-  { id: "short-ribs",    name: "Beef Short Ribs",     pricePerLb: 10.75, typicalWeightLb: 2.0,  availability: "out" }
+  { id: "ribeye",        name: "Ribeye Steak",        pricePerLb: 18.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 15" },
+  { id: "ground-beef",   name: "Ground Beef (80/20)", pricePerLb: 7.25,  typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 15" },
+  { id: "pork-chops",    name: "Pork Chops",          pricePerLb: 6.75,  typicalWeightLb: 1.5,  availability: "in",  byWeight: true, packed: "Dec 14" },
+  { id: "whole-chicken", name: "Whole Chicken",       pricePerLb: 4.50,  typicalWeightLb: 4.0,  availability: "in",  byWeight: true, packed: "Dec 16" },
+  { id: "brisket",       name: "Beef Brisket",        pricePerLb: 9.99,  typicalWeightLb: 5.0,  availability: "low", byWeight: true },
+  { id: "lamb-leg",      name: "Leg of Lamb",         pricePerLb: 12.00, typicalWeightLb: 3.5,  availability: "low", byWeight: true },
+  { id: "bacon",         name: "Smoked Bacon",        pricePerLb: 11.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 12" },
+  { id: "sausage-links", name: "Country Sausage Links", pricePerLb: 6.25, typicalWeightLb: 1.0, availability: "in",  byWeight: true },
+  { id: "filet",         name: "Filet Mignon",        pricePerLb: 24.00, typicalWeightLb: 0.75, availability: "out", byWeight: true },
+  { id: "short-ribs",    name: "Beef Short Ribs",     pricePerLb: 10.75, typicalWeightLb: 2.0,  availability: "out", byWeight: true }
 ];
 
 const AVAILABILITY_LABEL = { in: "In Stock", low: "Low", out: "Sold Out" };
@@ -24,6 +24,18 @@ const requestList = new Map();
 
 function money(n) {
   return "$" + n.toFixed(2);
+}
+
+/* Initials for the photo placeholder slot, e.g. "Ribeye Steak" -> "RS". */
+function productInitials(name) {
+  return name
+    .replace(/[()0-9/]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(function (w) { return w[0]; })
+    .join("")
+    .toUpperCase();
 }
 
 function lineEstimate(product, qty) {
@@ -37,6 +49,19 @@ function renderProducts() {
   PRODUCTS.forEach(function (product) {
     const card = document.createElement("article");
     card.className = "product-card" + (product.availability === "out" ? " sold-out" : "");
+
+    /* Photo slot: a real product photo replaces this placeholder later. */
+    const photo = document.createElement("div");
+    photo.className = "product-photo";
+    const initials = document.createElement("span");
+    initials.className = "initials";
+    initials.textContent = productInitials(product.name);
+    photo.appendChild(initials);
+    const photoLabel = document.createElement("span");
+    photoLabel.className = "photo-label";
+    photoLabel.textContent = "[Photo: " + product.name + "]";
+    photo.appendChild(photoLabel);
+    card.appendChild(photo);
 
     const title = document.createElement("h3");
     title.textContent = product.name;
@@ -56,6 +81,25 @@ function renderProducts() {
     weight.className = "weight";
     weight.textContent = "Typical weight: " + product.typicalWeightLb + " lb";
     card.appendChild(weight);
+
+    if (product.packed) {
+      const freshness = document.createElement("div");
+      freshness.className = "freshness";
+      freshness.textContent = "Packed " + product.packed;
+      card.appendChild(freshness);
+    }
+
+    if (product.byWeight) {
+      const byWeightNote = document.createElement("div");
+      byWeightNote.className = "by-weight-note";
+      byWeightNote.textContent = "Sold by weight — final price confirmed at pickup.";
+      card.appendChild(byWeightNote);
+    }
+
+    const pickupLine = document.createElement("div");
+    pickupLine.className = "pickup-line";
+    pickupLine.textContent = "Pickup: Sat 9 AM–1 PM at the farm stand · order by Thu 6 PM (sample)";
+    card.appendChild(pickupLine);
 
     const button = document.createElement("button");
     button.type = "button";

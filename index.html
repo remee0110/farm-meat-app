@@ -13,6 +13,22 @@
   </header>
 
   <main>
+    <section class="farm-story" aria-labelledby="farm-story-heading">
+      <div class="farm-photo" role="img" aria-label="Placeholder for a photo of the farm">
+        <span class="farm-photo-label">[Your farm photo here]</span>
+        <span class="farm-photo-hint">A real photo of the farmers, the animals, or the farm stand goes here.</span>
+      </div>
+      <div class="farm-story-text">
+        <h2 id="farm-story-heading">Meet Sunny Creek Farm</h2>
+        <p>[One or two sentences about the farm — replace with the real story: who runs it, where it is, and how long you've farmed here.]</p>
+        <ul class="farm-practices">
+          <li>[How the animals are raised — e.g. "Pasture-raised, no antibiotics" — only what's true]</li>
+          <li>[Where you are — town / county]</li>
+          <li>[One concrete detail buyers can check — e.g. "Processed at a USDA-inspected facility"]</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="how-it-works" aria-labelledby="how-heading">
       <h2 id="how-heading">How it works</h2>
       <ol class="steps">
@@ -29,6 +45,17 @@
           <span>Come by the farm on your pickup day, pay there, and take it home.</span>
         </li>
       </ol>
+    </section>
+
+    <section class="pickup-info" aria-labelledby="pickup-info-heading">
+      <h2 id="pickup-info-heading">Pickup</h2>
+      <ul class="pickup-details">
+        <li><strong>Where:</strong> At the farm stand — 123 Sunny Creek Lane <span class="sample-tag">sample</span></li>
+        <li><strong>When:</strong> Saturdays, 9 AM – 1 PM <span class="sample-tag">sample</span></li>
+        <li><strong>Order by:</strong> Thursday 6 PM for Saturday pickup <span class="sample-tag">sample</span></li>
+        <li><strong>Pay:</strong> At pickup — cash or card. By-weight items are weighed at pickup, so the final total is confirmed there.</li>
+      </ul>
+      <p class="muted">Sample pickup details — replace with the farm's real where, when, and order-by deadline.</p>
     </section>
 
     <section class="products" aria-labelledby="products-heading">
@@ -48,6 +75,7 @@
 
     <section class="pickup" aria-labelledby="pickup-heading">
       <h2 id="pickup-heading">Pickup request</h2>
+      <p class="muted">Pickup is at the farm stand on Saturdays, 9 AM – 1 PM — order by Thursday 6 PM <span class="sample-tag">sample details</span>. Pay at pickup; by-weight items are weighed there and the final total is confirmed then.</p>
       <form id="pickup-form" novalidate>
         <label for="buyer-name">Your name</label>
         <input id="buyer-name" name="name" type="text" autocomplete="name" required>
