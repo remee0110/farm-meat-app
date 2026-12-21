@@ -63,7 +63,7 @@
       <div id="product-list" class="product-grid"></div>
     </section>
 
-    <section class="request" aria-labelledby="request-heading">
+    <section class="request" id="request-section" aria-labelledby="request-heading">
       <h2 id="request-heading">Your request list</h2>
       <p id="request-empty" class="muted">Nothing added yet — tap “Add to request” on any in-stock cut.</p>
       <ul id="request-list" class="request-list"></ul>
@@ -86,10 +86,7 @@
         <label for="pickup-day">Preferred pickup day</label>
         <select id="pickup-day" name="pickupDay" required>
           <option value="">Choose a day…</option>
-          <option>Thursday</option>
-          <option>Friday</option>
-          <option>Saturday</option>
-          <option>Sunday</option>
+          <option value="Saturday">Saturday, 9 AM – 1 PM</option>
         </select>
 
         <label for="buyer-notes">Notes (optional)</label>
@@ -101,6 +98,10 @@
       <div id="confirmation" class="confirmation" role="status" hidden></div>
     </section>
   </main>
+
+  <div id="request-bar" class="request-bar" hidden>
+    <button type="button" id="request-bar-btn">View request</button>
+  </div>
 
   <footer class="site-footer">
     <p>Sunny Creek Farm — Demo. This is a demonstration page with sample products and prices; no real orders are placed.</p>

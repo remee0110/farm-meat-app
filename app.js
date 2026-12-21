@@ -2,21 +2,21 @@
 
 /* Sample product data. In a real version this would come from the farm;
    for the demo it lives here so the list renders from data, not hard-coded HTML.
-   availability: "in" = In Stock, "low" = Low, "out" = Sold Out. */
+   availability: "in" = In Stock, "low" = Low stock, "out" = Sold Out. */
 const PRODUCTS = [
-  { id: "ribeye",        name: "Ribeye Steak",        pricePerLb: 18.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 15" },
-  { id: "ground-beef",   name: "Ground Beef (80/20)", pricePerLb: 7.25,  typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 15" },
-  { id: "pork-chops",    name: "Pork Chops",          pricePerLb: 6.75,  typicalWeightLb: 1.5,  availability: "in",  byWeight: true, packed: "Dec 14" },
-  { id: "whole-chicken", name: "Whole Chicken",       pricePerLb: 4.50,  typicalWeightLb: 4.0,  availability: "in",  byWeight: true, packed: "Dec 16" },
-  { id: "brisket",       name: "Beef Brisket",        pricePerLb: 9.99,  typicalWeightLb: 5.0,  availability: "low", byWeight: true },
-  { id: "lamb-leg",      name: "Leg of Lamb",         pricePerLb: 12.00, typicalWeightLb: 3.5,  availability: "low", byWeight: true },
-  { id: "bacon",         name: "Smoked Bacon",        pricePerLb: 11.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 12" },
+  { id: "ribeye",        name: "Ribeye Steak",        pricePerLb: 18.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 21" },
+  { id: "ground-beef",   name: "Ground Beef (80/20)", pricePerLb: 7.25,  typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 21" },
+  { id: "pork-chops",    name: "Pork Chops",          pricePerLb: 6.75,  typicalWeightLb: 1.5,  availability: "in",  byWeight: true, packed: "Dec 20" },
+  { id: "whole-chicken", name: "Whole Chicken",       pricePerLb: 4.50,  typicalWeightLb: 4.0,  availability: "in",  byWeight: true, packed: "Dec 22" },
+  { id: "brisket",       name: "Beef Brisket",        pricePerLb: 9.99,  typicalWeightLb: 5.0,  availability: "low", byWeight: true, stockLeft: 3 },
+  { id: "lamb-leg",      name: "Leg of Lamb",         pricePerLb: 12.00, typicalWeightLb: 3.5,  availability: "low", byWeight: true, stockLeft: 2 },
+  { id: "bacon",         name: "Smoked Bacon",        pricePerLb: 11.50, typicalWeightLb: 1.0,  availability: "in",  byWeight: true, packed: "Dec 21" },
   { id: "sausage-links", name: "Country Sausage Links", pricePerLb: 6.25, typicalWeightLb: 1.0, availability: "in",  byWeight: true },
   { id: "filet",         name: "Filet Mignon",        pricePerLb: 24.00, typicalWeightLb: 0.75, availability: "out", byWeight: true },
   { id: "short-ribs",    name: "Beef Short Ribs",     pricePerLb: 10.75, typicalWeightLb: 2.0,  availability: "out", byWeight: true }
 ];
 
-const AVAILABILITY_LABEL = { in: "In Stock", low: "Low", out: "Sold Out" };
+const AVAILABILITY_LABEL = { in: "In Stock", low: "Low stock", out: "Sold Out" };
 const AVAILABILITY_CLASS = { in: "in-stock", low: "low", out: "sold-out" };
 
 /* Request list state: product id -> quantity */
@@ -26,12 +26,13 @@ function money(n) {
   return "$" + n.toFixed(2);
 }
 
-/* Initials for the photo placeholder slot, e.g. "Ribeye Steak" -> "RS". */
+/* Initials for the photo placeholder slot, e.g. "Ribeye Steak" -> "RS".
+   Short words like "of" are skipped, so "Leg of Lamb" -> "LL". */
 function productInitials(name) {
   return name
     .replace(/[()0-9/]/g, "")
     .split(/\s+/)
-    .filter(Boolean)
+    .filter(function (w) { return w.length > 2; })
     .slice(0, 2)
     .map(function (w) { return w[0]; })
     .join("")
@@ -89,21 +90,17 @@ function renderProducts() {
       card.appendChild(freshness);
     }
 
-    if (product.byWeight) {
-      const byWeightNote = document.createElement("div");
-      byWeightNote.className = "by-weight-note";
-      byWeightNote.textContent = "Sold by weight — final price confirmed at pickup.";
-      card.appendChild(byWeightNote);
+    if (product.availability === "low" && product.stockLeft) {
+      const left = document.createElement("div");
+      left.className = "stock-left";
+      left.textContent = "Only " + product.stockLeft + " left (sample)";
+      card.appendChild(left);
     }
-
-    const pickupLine = document.createElement("div");
-    pickupLine.className = "pickup-line";
-    pickupLine.textContent = "Pickup: Sat 9 AM–1 PM at the farm stand · order by Thu 6 PM (sample)";
-    card.appendChild(pickupLine);
 
     const button = document.createElement("button");
     button.type = "button";
     button.className = "add-btn";
+    button.setAttribute("data-add-id", product.id);
     if (product.availability === "out") {
       button.textContent = "Sold out";
       button.disabled = true;
@@ -119,15 +116,34 @@ function renderProducts() {
   });
 }
 
+/* Keep every "Add" button showing how many of that item are on the list,
+   so a tap gives visible feedback right where the buyer is looking. */
+function syncAddButtons() {
+  document.querySelectorAll("[data-add-id]").forEach(function (button) {
+    const product = PRODUCTS.find(function (p) { return p.id === button.getAttribute("data-add-id"); });
+    if (!product || product.availability === "out") return;
+    const qty = requestList.get(product.id) || 0;
+    if (product.stockLeft && qty >= product.stockLeft) {
+      button.textContent = "That's all that's left (" + qty + ")";
+    } else {
+      button.textContent = qty > 0 ? "Added ✓ (" + qty + ")" : "Add to request";
+    }
+  });
+}
+
 function addToRequest(id) {
   const product = PRODUCTS.find(function (p) { return p.id === id; });
   if (!product || product.availability === "out") return;
-  requestList.set(id, (requestList.get(id) || 0) + 1);
+  const next = (requestList.get(id) || 0) + 1;
+  if (product.stockLeft && next > product.stockLeft) return;
+  requestList.set(id, next);
   renderRequestList();
 }
 
 function changeQty(id, delta) {
+  const product = PRODUCTS.find(function (p) { return p.id === id; });
   const next = (requestList.get(id) || 0) + delta;
+  if (product && product.stockLeft && next > product.stockLeft) return;
   if (next <= 0) {
     requestList.delete(id);
   } else {
@@ -144,11 +160,13 @@ function renderRequestList() {
 
   listEl.innerHTML = "";
   let total = 0;
+  let count = 0;
 
   requestList.forEach(function (qty, id) {
     const product = PRODUCTS.find(function (p) { return p.id === id; });
     const line = lineEstimate(product, qty);
     total += line;
+    count += qty;
 
     const li = document.createElement("li");
 
@@ -193,6 +211,18 @@ function renderRequestList() {
   emptyEl.hidden = hasItems;
   totalEl.hidden = !hasItems;
   totalValueEl.textContent = money(total);
+
+  /* Sticky bar: always-visible shortcut to the list once anything is added. */
+  const bar = document.getElementById("request-bar");
+  const barBtn = document.getElementById("request-bar-btn");
+  if (bar && barBtn) {
+    bar.hidden = !hasItems;
+    if (hasItems) {
+      barBtn.textContent = "View request (" + count + ") · ~" + money(total);
+    }
+  }
+
+  syncAddButtons();
 }
 
 function handleSubmit(event) {
@@ -201,20 +231,46 @@ function handleSubmit(event) {
   const form = event.target;
   const name = form.elements["name"].value.trim();
   const phone = form.elements["phone"].value.trim();
-  const pickupDay = form.elements["pickupDay"].value;
+  const pickupSelect = form.elements["pickupDay"];
+  const pickupDay = pickupSelect.value;
+  const pickupLabel = pickupSelect.selectedIndex >= 0
+    ? pickupSelect.options[pickupSelect.selectedIndex].textContent
+    : pickupDay;
   const notes = form.elements["notes"].value.trim();
 
   const confirmation = document.getElementById("confirmation");
   confirmation.innerHTML = "";
 
+  /* Actually check the form: name, phone, and a pickup day are required.
+     If something is missing, say what — don't fake a success message. */
+  const missing = [];
+  if (!name) missing.push("your name");
+  if (!phone) missing.push("a phone number");
+  if (!pickupDay) missing.push("a pickup day");
+
+  if (missing.length > 0) {
+    confirmation.className = "confirmation missing";
+    const heading = document.createElement("h3");
+    heading.textContent = "Almost there — one more thing";
+    confirmation.appendChild(heading);
+    const prompt = document.createElement("p");
+    prompt.textContent = "Please add " + missing.join(", ") + ", then send again.";
+    confirmation.appendChild(prompt);
+    confirmation.hidden = false;
+    confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  confirmation.className = "confirmation";
+
   const heading = document.createElement("h3");
-  heading.textContent = "Request received — thank you, " + (name || "friend") + "!";
+  heading.textContent = "Request received — thank you, " + name + "!";
   confirmation.appendChild(heading);
 
   const summary = document.createElement("p");
   summary.textContent =
-    "Pickup day: " + (pickupDay || "not chosen") +
-    " · Phone: " + (phone || "not given") +
+    "Pickup day: " + pickupLabel +
+    " · Phone: " + phone +
     ". The farm will confirm by phone before your pickup day. (Demo only — nothing was actually sent.)";
   confirmation.appendChild(summary);
 
@@ -249,12 +305,49 @@ function handleSubmit(event) {
     confirmation.appendChild(notesLine);
   }
 
+  /* Preview: show the buyer what the farmer would actually receive,
+     so the point of the app lands in the demo. */
+  const preview = document.createElement("div");
+  preview.className = "farmer-preview";
+  const previewTitle = document.createElement("p");
+  previewTitle.className = "farmer-preview-title";
+  previewTitle.textContent = "What the farmer receives (preview):";
+  preview.appendChild(previewTitle);
+  const previewBody = document.createElement("p");
+  previewBody.className = "farmer-preview-body";
+  let itemText = "no items";
+  let previewTotal = 0;
+  if (requestList.size > 0) {
+    const bits = [];
+    requestList.forEach(function (qty, id) {
+      const product = PRODUCTS.find(function (p) { return p.id === id; });
+      previewTotal += lineEstimate(product, qty);
+      bits.push(product.name + " × " + qty);
+    });
+    itemText = bits.join(", ");
+  }
+  previewBody.textContent =
+    "“New pickup request — " + name + ", " + phone + ". " +
+    "Pickup: " + pickupLabel + ". Items: " + itemText +
+    (requestList.size > 0 ? ". Est. total ~" + money(previewTotal) : "") +
+    (notes ? ". Notes: " + notes : "") + "”";
+  preview.appendChild(previewBody);
+  confirmation.appendChild(preview);
+
   confirmation.hidden = false;
   confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  /* Clear the form and list so the same request can't be sent twice. */
+  form.reset();
+  requestList.clear();
+  renderRequestList();
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   renderProducts();
   renderRequestList();
   document.getElementById("pickup-form").addEventListener("submit", handleSubmit);
+  document.getElementById("request-bar-btn").addEventListener("click", function () {
+    document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
+  });
 });
