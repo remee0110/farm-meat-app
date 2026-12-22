@@ -40,7 +40,9 @@ function productInitials(name) {
 }
 
 function lineEstimate(product, qty) {
-  return product.pricePerLb * product.typicalWeightLb * qty;
+  /* Round each line to whole cents first, so the displayed total is always
+     the exact sum of the displayed lines (no 1-cent rounding drift). */
+  return Math.round(product.pricePerLb * product.typicalWeightLb * qty * 100) / 100;
 }
 
 function renderProducts() {
@@ -343,10 +345,24 @@ function handleSubmit(event) {
   renderRequestList();
 }
 
+/* If a "missing fields" message is showing, clear it as soon as the buyer
+   starts fixing the form — it should never linger over a corrected form. */
+function clearStaleMissingMessage() {
+  const confirmation = document.getElementById("confirmation");
+  if (confirmation && confirmation.classList.contains("missing")) {
+    confirmation.hidden = true;
+    confirmation.innerHTML = "";
+    confirmation.className = "confirmation";
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   renderProducts();
   renderRequestList();
-  document.getElementById("pickup-form").addEventListener("submit", handleSubmit);
+  const pickupForm = document.getElementById("pickup-form");
+  pickupForm.addEventListener("submit", handleSubmit);
+  pickupForm.addEventListener("input", clearStaleMissingMessage);
+  pickupForm.addEventListener("change", clearStaleMissingMessage);
   document.getElementById("request-bar-btn").addEventListener("click", function () {
     document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
   });
