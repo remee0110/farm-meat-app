@@ -176,7 +176,7 @@ function renderProducts() {
     photo.appendChild(initials);
     const photoLabel = document.createElement("span");
     photoLabel.className = "photo-label";
-    photoLabel.textContent = "[Photo: " + product.name + "]";
+    photoLabel.textContent = product.name;
     photo.appendChild(photoLabel);
     card.appendChild(photo);
 
@@ -250,7 +250,7 @@ function renderBundles() {
     photo.appendChild(initials);
     const photoLabel = document.createElement("span");
     photoLabel.className = "photo-label";
-    photoLabel.textContent = "[Photo: " + bundle.name + "]";
+    photoLabel.textContent = bundle.name;
     photo.appendChild(photoLabel);
     card.appendChild(photo);
 

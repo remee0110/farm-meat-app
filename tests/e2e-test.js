@@ -86,5 +86,9 @@ check('request list cleared after send', d.querySelector('#request-empty').hidde
 check('sticky bar hidden after send', d.querySelector('#request-bar').hidden === true);
 check('form fields cleared after send', d.querySelector('#buyer-name').value === '');
 
+check('no bracketed placeholder text on page', !/\[|\]/.test(d.body.textContent));
+check('farm story shows finished practices copy', d.querySelector('.farm-story').textContent.includes('dry-aged 10–14 days') && d.querySelector('.farm-story').textContent.includes('USDA-inspected'));
+check('farm story shows guarantee line', d.querySelector('.farm-story').textContent.includes("we'll make it right"));
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
