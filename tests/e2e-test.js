@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 const { JSDOM } = require('jsdom');
-const dir = '/home/hatch/workspace/farm-build-001';
+const dir = path.join(__dirname, '..');
 const html = fs.readFileSync(dir + '/index.html', 'utf8');
 const js = fs.readFileSync(dir + '/app.js', 'utf8');
 const dom = new JSDOM(html, { url: 'http://localhost/', runScripts: 'outside-only', pretendToBeVisual: true });
